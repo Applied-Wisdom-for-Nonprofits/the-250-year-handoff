@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 250-Year Handoff · Draft Essay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #160f41;
+    --soft: #4b4a6b;
+    --sky: #00aeef;
+    --blue: #0072bc;
+    --paper: #f3f5fa;
+    --sheet: #ffffff;
+    --rule: #d8deec;
+    --rule-dark: #aab6d2;
+    --indigo: #4a5a8c;
+    --warm: #faf8f3;
+    --warm-rule: #d4c9a8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--navy);
+    font-family: "Source Serif 4", Georgia, serif;
+    line-height: 1.62;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.28;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.086 0 0 0 0 0.059 0 0 0 0 0.255 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .page {
+    width: min(980px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 46px 0 72px;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 14px;
+  }
+
+  .masthead img {
+    display: block;
+    height: 44px;
+  }
+
+  .slug {
+    color: var(--indigo);
+    font-family: "Courier Prime", monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    line-height: 1.45;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .double-rule {
+    border-top: 3px solid var(--navy);
+    position: relative;
+  }
+
+  .double-rule::after {
+    border-top: 1px solid var(--sky);
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 5px;
+  }
+
+  .hero {
+    padding: 48px 0 34px;
+  }
+
+  .kicker {
+    color: var(--blue);
+    font-family: "Courier Prime", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(42px, 8vw, 86px);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 0.94;
+    margin-bottom: 20px;
+    max-width: 9.6ch;
+  }
+
+  .dek {
+    color: var(--soft);
+    font-size: clamp(18px, 2.4vw, 23px);
+    font-style: italic;
+    line-height: 1.42;
+    max-width: 58ch;
+  }
+
+  .hero-image {
+    border: 1px solid var(--rule-dark);
+    box-shadow: 0 1px 2px rgba(22, 15, 65, 0.06), 0 18px 44px -24px rgba(22, 15, 65, 0.42);
+    margin-top: 30px;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .hero-lines {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 32px;
+  }
+
+  .line-card {
+    background: var(--sheet);
+    border-left: 4px solid var(--sky);
+    box-shadow: 0 2px 8px rgba(22, 15, 65, 0.07);
+    color: var(--navy);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 16px 18px;
+  }
+
+  .line-card:first-child {
+    border-left-color: var(--navy);
+  }
+
+  .note {
+    background: var(--sheet);
+    border: 1px solid var(--rule-dark);
+    border-top: 3px solid var(--navy);
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1.1fr 1fr;
+    margin-bottom: 30px;
+    padding: 20px 24px;
+  }
+
+  .note h2,
+  .article-meta h2 {
+    color: var(--indigo);
+    font-family: "Courier Prime", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .note p {
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .note b { color: var(--navy); font-weight: 600; }
+
+  .article-shell {
+    background: var(--sheet);
+    border: 1px solid var(--rule-dark);
+    box-shadow: 0 1px 2px rgba(22, 15, 65, 0.06), 0 12px 36px -18px rgba(22, 15, 65, 0.26);
+    padding: clamp(24px, 5vw, 58px);
+  }
+
+  .article-meta {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+  }
+
+  .article-meta p {
+    color: var(--soft);
+    font-size: 15px;
+    max-width: 70ch;
+  }
+
+  article {
+    max-width: 760px;
+  }
+
+  article h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    margin-bottom: 24px;
+  }
+
+  .byline {
+    color: var(--indigo);
+    font-family: "Courier Prime", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    margin: -10px 0 28px;
+    text-transform: uppercase;
+  }
+
+  article p {
+    color: #2a2545;
+    font-size: 18px;
+    line-height: 1.72;
+    margin-bottom: 18px;
+  }
+
+  .book-figure {
+    align-items: center;
+    background: var(--warm);
+    border: 1px solid var(--warm-rule);
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    margin: 30px 0 34px;
+    padding: 22px;
+  }
+
+  .book-figure img {
+    box-shadow: 0 18px 34px -20px rgba(22, 15, 65, 0.65);
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .book-figure figcaption {
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .book-figure figcaption b {
+    color: var(--navy);
+    display: block;
+    font-family: "Courier Prime", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .short p {
+    color: var(--navy);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.22;
+    margin: 0 0 9px;
+  }
+
+  blockquote {
+    background: var(--paper);
+    border-left: 4px solid var(--sky);
+    color: var(--navy);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 30px 0;
+    padding: 18px 24px;
+  }
+
+  .callout {
+    background: var(--warm);
+    border: 1px solid var(--warm-rule);
+    border-left: 4px solid var(--navy);
+    margin: 30px 0;
+    padding: 20px 24px;
+  }
+
+  .callout p {
+    color: var(--navy);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .ending p {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  footer {
+    align-items: center;
+    border-top: 1px solid var(--rule-dark);
+    color: var(--indigo);
+    display: flex;
+    font-family: "Courier Prime", monospace;
+    font-size: 11px;
+    justify-content: space-between;
+    letter-spacing: 0.13em;
+    margin-top: 28px;
+    padding-top: 12px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .page { width: min(100% - 24px, 980px); padding-top: 24px; }
+    .masthead { align-items: flex-start; flex-direction: column; }
+    .slug { text-align: left; }
+    .hero-lines,
+    .note { grid-template-columns: 1fr; }
+    .article-shell { padding: 24px 20px; }
+    article p { font-size: 17px; }
+    .book-figure { grid-template-columns: 1fr; }
+    .book-figure img { max-width: 190px; }
+    footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="masthead">
+        <img src="flow-prototype/logo.png" alt="Applied Wisdom for the Nonprofit Sector" onerror="this.style.display='none'">
+        <div class="slug">Draft Essay · Internal Review<br>America 250 · Succession Campaign</div>
+      </div>
+      <div class="double-rule"></div>
+      <section class="hero">
+        <div class="kicker">Leadership Worth Inheriting</div>
+        <h1>The 250-Year Handoff</h1>
+        <p class="dek">America is marking 250 years. The real question is whether we are preparing a leadership handoff worthy of the next generation.</p>
+        <figure class="hero-image">
+          <img src="assets/jim-morgan-george-washington-header.png" alt="Editorial side-by-side portrait of Jim Morgan and George Washington">
+        </figure>
+        <div class="hero-lines">
+          <div class="line-card">Leadership is not something one generation owns.</div>
+          <div class="line-card">Bad news is good news, if you do something about it.</div>
+          <div class="line-card">Make leadership worth inheriting.</div>
+        </div>
+      </section>
+    </header>
+
+    <section class="note">
+      <div>
+        <h2>Source Notes</h2>
+        <p>Uses Jim Morgan's <b>Applied Wisdom</b>, especially the cannery story, the bad-news principle, nonprofit/start-up comparison, and final-thoughts language about human systems and passing wisdom forward. Also draws from conversations between <b>J. Morgan</b> and <b>McDee</b> about the archive and leadership.</p>
+      </div>
+      <div>
+        <h2>Pre-Publication Checks</h2>
+        <p>Confirm Jim's exact George Washington book title before publication. Verify any Washington quotations against the chosen source edition. Keep this as a humble leadership essay, not a claim of authorship or attribution.</p>
+      </div>
+    </section>
+
+    <section class="article-shell">
+      <div class="article-meta">
+        <h2>Working Draft</h2>
+        <p>Campaign essay for the AWNP succession / legacy leader track. Drafted for review, not public distribution.</p>
+      </div>
+
+      <article>
+        <h2>The 250-Year Handoff</h2>
+        <p class="byline">Written by James McDonough - "McDee"</p>
+
+        <p>Recently, Jim Morgan showed me a small red hardbound book from his archives. It had gold lettering on the cover and came from George Washington, America's first president.</p>
+
+        <p>I do not yet know the exact title of Jim's copy. It may have been one of the editions of Washington's <em>Rules of Civility and Decent Behavior in Company and Conversation</em>, a short collection of rules Washington copied as a young man. If that is the book, the timing is striking. America is marking 250 years, and one of the earliest leadership artifacts associated with our first president is not a speech about power. It is a set of rules about conduct.</p>
+
+        <figure class="book-figure">
+          <img src="assets/george-washington-rules-of-civility-cover.png" alt="Red hardbound cover of George Washington's Rules of Civility and Decent Behaviour in Company and Conversation">
+          <figcaption><b>Reference Image</b> The red hardbound George Washington volume that prompted the America 250 leadership handoff framing. Keep as a working visual until Jim or Linda confirms the exact edition.</figcaption>
+        </figure>
+
+        <div class="short">
+          <p>Respect people.</p>
+          <p>Listen when others speak.</p>
+          <p>Do not blame someone who has done all he can.</p>
+          <p>Let your example carry more weight than your advice.</p>
+          <p>Keep conscience alive.</p>
+        </div>
+
+        <p>Those are old words, written in an old style, but they do not feel old. They feel practical. They sound like the foundation of every healthy organization I have known.</p>
+
+        <p>Jim has spent much of his life making the same point in a different language. In <em>Applied Wisdom</em>, he writes that the book is for anyone who wants to make better decisions, manage more effectively, and lead organizations more successfully. His argument is simple: good management is not reserved for a special class of people. It can be learned. It can be practiced. It can be passed on.</p>
+
+        <p>That matters because leadership is always a handoff.</p>
+
+        <p>No generation owns it. One generation receives responsibility, learns what it can, makes plenty of mistakes, and then has to prepare the next generation to carry the work forward.</p>
+
+        <p>That is true in a company. It is true in a nonprofit. It is true in a community. It is true in a country.</p>
+
+        <p>At 250 years, America has reason to celebrate. But celebration is not the only question before us. The harder question is whether we are preparing the next 250 years of leadership.</p>
+
+        <p>In the nonprofit sector, that question is urgent.</p>
+
+        <p>Older leaders are leaving. Many have carried organizations through recessions, disasters, public health crises, political change, funding uncertainty, and the daily pressure of trying to do too much with too little. They have wisdom that came from experience, not theory.</p>
+
+        <p>At the same time, younger leaders are not simply rushing to take their place. Many are looking at leadership and asking fair questions.</p>
+
+        <div class="short">
+          <p>Is this sustainable?</p>
+          <p>Will I have support?</p>
+          <p>Will the organization actually listen?</p>
+          <p>Will I inherit a role designed for impact, or a role designed for burnout?</p>
+        </div>
+
+        <p>It would be easy to treat that hesitation as a problem with younger people. I do not think that is right. It may be better to treat it the way Jim Morgan would treat any other uncomfortable signal.</p>
+
+        <blockquote>Bad news is good news, if you do something about it.</blockquote>
+
+        <p>In <em>Applied Wisdom</em>, Jim tells a story from his early life in the family cannery. When you work around complex machinery, he says, you often hear a problem before you see it. A motor sounds wrong. A line starts clicking. Something small changes. That is the time to stop and investigate, before a small problem becomes a disaster.</p>
+
+        <p>He carried that lesson into Applied Materials. His well-known Morganism was:</p>
+
+        <blockquote>Good news is no news. No news is bad news. Bad news is good news, if you do something about it.</blockquote>
+
+        <p>That is more than a management slogan. It is a discipline. It tells leaders not to wait for the official report, the formal crisis, or the clean explanation. Listen early. Look carefully. Pay attention to what people are saying and what they are no longer saying.</p>
+
+        <p>That is the noise the nonprofit leadership handoff is making now: a rattle in the machinery we cannot ignore and hope will go away.</p>
+
+        <p>When experienced leaders are exhausted, that is bad news.</p>
+        <p>When younger leaders are unsure they want the jobs ahead of them, that is bad news.</p>
+        <p>When boards do not know whether they are preparing successors or simply hoping someone capable appears when needed, that is bad news.</p>
+        <p>When organizations depend on heroic effort instead of sound management, that is bad news.</p>
+
+        <div class="callout">
+          <p>But the bad news can become good news if we do something about it.</p>
+        </div>
+
+        <p>The first step is to stop pretending this is only a staffing issue. It is a leadership design issue. If younger leaders are resisting the role, we should ask what kind of role they are being asked to inherit. If senior leaders are struggling to step away, we should ask whether they have been given a real process for passing on judgment, relationships, habits, and institutional memory.</p>
+
+        <p>Jim writes that nonprofit organizations often face the same problems as start-ups. They have limited resources. They can become hub-and-spoke organizations where too many decisions run through one person. They can love the mission so much that they underbuild the management system needed to sustain it.</p>
+
+        <p>That is not a criticism of nonprofits. It is a sign of how hard the work is.</p>
+
+        <p>Purpose gets people started. Management helps the work last.</p>
+
+        <p>A cause can inspire people to join. But trust, structure, decision-making, communication, and respect help people stay. They help people grow. They help emerging leaders believe they can take responsibility without being crushed by it.</p>
+
+        <p>That is the real opportunity in this moment.</p>
+
+        <p>We do not need to convince younger leaders to accept an old model of leadership that no longer works for them. We need to make leadership worth inheriting.</p>
+
+        <p>That means senior leaders have to do more than tell stories about how hard the work was. They have to translate their experience into usable wisdom. They have to invite questions, surface bad news, and give emerging leaders room to make decisions before the stakes are too high.</p>
+
+        <p>It means boards have to treat succession as a core responsibility, not an emergency project.</p>
+
+        <p>It means organizations have to build cultures where people can name problems early without being blamed for noticing them.</p>
+
+        <p>It means younger leaders have to be willing to accept that leadership will never be painless. But it should be purposeful, supported, and human.</p>
+
+        <p>Washington's rules of civility may seem far removed from today's nonprofit challenges. But one of the first lessons associated with America's first president is still one of the first lessons of leadership: conduct matters. How we treat people matters. Whether we listen matters. Whether we model what we ask of others matters.</p>
+
+        <p>Jim Morgan's work adds a practical next step: when reality gives you bad news, do not hide from it. Use it.</p>
+
+        <p>The 250th anniversary is a good time to look backward, but it should not leave us there. The better question is what we are handing forward.</p>
+
+        <div class="short">
+          <p>Are we handing the next generation exhaustion, confusion, and unspoken problems?</p>
+          <p>Or are we handing them trust, practical wisdom, clear responsibility, and organizations they can lead with confidence?</p>
+        </div>
+
+        <div class="ending">
+          <p>Leadership is not something one generation keeps.</p>
+          <p>It is something one generation prepares the next to carry.</p>
+          <p>That is the 250-year handoff.</p>
+          <p>And if we do it well, the next generation will not simply inherit our work.</p>
+          <p>They will improve it.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Applied Wisdom for Nonprofits</span>
+      <span>Draft · Not for distribution</span>
+    </footer>
+  </main>
+</body>
+</html>
