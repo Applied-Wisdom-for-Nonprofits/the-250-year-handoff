@@ -58,6 +58,7 @@
   .masthead img {
     display: block;
     height: 44px;
+    width: auto;
   }
 
   .slug {
@@ -343,7 +344,10 @@
   <main class="page">
     <header>
       <div class="masthead">
-        <img src="flow-prototype/logo.png" alt="Applied Wisdom for the Nonprofit Sector" onerror="this.style.display='none'">
+        <picture>
+          <source type="image/webp" srcset="flow-prototype/logo-132.webp">
+          <img src="flow-prototype/logo.png" alt="Applied Wisdom for the Nonprofit Sector" width="561" height="132" onerror="this.parentElement.style.display='none'">
+        </picture>
         <div class="slug">Draft Essay · Internal Review<br>America 250 · Succession Campaign</div>
       </div>
       <div class="double-rule"></div>
@@ -352,7 +356,10 @@
         <h1>The 250-Year Handoff</h1>
         <p class="dek">America is marking 250 years. The real question is whether we are preparing a leadership handoff worthy of the next generation.</p>
         <figure class="hero-image">
-          <img src="assets/jim-morgan-george-washington-header.png" alt="Editorial side-by-side portrait of Jim Morgan and George Washington">
+          <picture>
+            <source type="image/webp" srcset="assets/jim-morgan-george-washington-header-1100.webp 1100w, assets/jim-morgan-george-washington-header-1672.webp 1672w" sizes="(max-width: 760px) calc(100vw - 26px), min(978px, calc(100vw - 38px))">
+            <img src="assets/jim-morgan-george-washington-header.png" alt="Editorial side-by-side portrait of Jim Morgan and George Washington" width="1672" height="941" fetchpriority="high">
+          </picture>
         </figure>
         <div class="hero-lines">
           <div class="line-card">Leadership is not something one generation owns.</div>
@@ -388,7 +395,10 @@
         <p>I do not yet know the exact title of Jim's copy. It may have been one of the editions of Washington's <em>Rules of Civility and Decent Behavior in Company and Conversation</em>, a short collection of rules Washington copied as a young man. If that is the book, the timing is striking. America is marking 250 years, and one of the earliest leadership artifacts associated with our first president is not a speech about power. It is a set of rules about conduct.</p>
 
         <figure class="book-figure">
-          <img src="assets/george-washington-rules-of-civility-cover.png" alt="Red hardbound cover of George Washington's Rules of Civility and Decent Behaviour in Company and Conversation">
+          <picture>
+            <source type="image/webp" srcset="assets/george-washington-rules-of-civility-cover.webp">
+            <img src="assets/george-washington-rules-of-civility-cover.png" alt="Red hardbound cover of George Washington's Rules of Civility and Decent Behaviour in Company and Conversation" width="319" height="522" loading="lazy">
+          </picture>
           <figcaption><b>Reference Image</b> The red hardbound George Washington volume that prompted the America 250 leadership handoff framing. Keep as a working visual until Jim or Linda confirms the exact edition.</figcaption>
         </figure>
 
